@@ -4,6 +4,7 @@ app = menu()
 
 while True:
     
+    print(" ")
     print("Select 1 to continue to main menu")
     print("Select 2 to end the task")
 
@@ -13,10 +14,12 @@ while True:
     if user_choice == 2:
         break
     elif user_choice == 1:
+        print(" ")
         print("Select 1 to create a User")
         print("Select 2 to create a Account")
         print("Select 3 to perform an action")
         print("select 4 to Go back")
+        print(" ")
 
         choice = int(input("Enter choice: "))
 

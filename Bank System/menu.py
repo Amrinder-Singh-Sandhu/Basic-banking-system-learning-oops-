@@ -19,7 +19,7 @@ class menu():
         for user in self.users:
             print(f"{user.user_id} : {user.name}")
             
-        uid = int(input("Enter the user id for this account : "))
+        uid = input("Enter the user id for this account : ").upper()
         
         Selected_user = None
         
@@ -28,6 +28,7 @@ class menu():
                 Selected_user = user
                 break
         
+        print(" ")
         print("Type of Account")
         print("Select 1 for Savings Account")
         print("Select 2 for Current Account")
@@ -51,7 +52,7 @@ class menu():
         for user in self.users:
             print(user.user_id, user.name)
         
-        uid = int(input(" Please Enter user ID: "))
+        uid = input(" Please Enter user ID: ").upper()
         
         Selected_user = None
         
@@ -68,8 +69,7 @@ class menu():
             print(f"Account No. : {acc.acc_no}")
             print(f"Account type : {type(acc).__name__}")
             
-        Choosen_account = int(input("Enter account no. for which you want to procced the Action : "))
-        
+        Choosen_account = input("Enter account no. for which you want to procced the Action : ").upper()   
         selected_account = None
 
         for acc in Selected_user.accounts:
@@ -81,6 +81,7 @@ class menu():
             print("Invalid account")
             return
         
+        print(" ")
         print("Actions to perform Are writen below")
         print("Select 1 to withdraw")
         print("Select 2 to deposit")
@@ -106,7 +107,7 @@ class menu():
             
             target_account = None
             
-            Choosen_account = int(input("Choose an account to transfer money to "))
+            Choosen_account = input("Choose an account to transfer money to ").upper()
             
             for acc in Bankaccount.accounts:
                 if acc.acc_no == Choosen_account:
@@ -124,7 +125,7 @@ class menu():
             selected_account.proccess_month()
             
         elif choose == 5:
-            selected_account.show_balance(selected_account)
+            selected_account.show_balance(Selected_user)
             
         elif choose == 6:
             Selected_user.show_details()

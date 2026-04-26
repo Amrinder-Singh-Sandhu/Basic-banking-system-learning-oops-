@@ -16,12 +16,12 @@ class Bankaccount(ABC):
         self._balance = balance
         self.Silent = False
         self.acc_no = Bankaccount.next_acc_no
-        Bankaccount.next_acc_no = Bankaccount.next_acc_no + 1
+        self.acc_no = f"A{Bankaccount.next_acc_no}"
         self.owner.accounts.append(self)
-        Bankaccount.accounts.append(self.acc_no)
+        Bankaccount.accounts.append(self)
         
     def deposit(self,owner,amount):
-        if owner == self.owner:
+        if owner.user_id == self.owner.user_id:
             self._balance = self._balance + amount
             if self.Silent == False:
                 print(f"{amount} deposited in {self.owner.name}'s account")
@@ -32,11 +32,11 @@ class Bankaccount(ABC):
     def withdraw(self,owner,amount):
         pass
     
-    def show_balance(self,owner):
-        if owner == self.owner:
-            print(f"The account balance of {self.owner.name} is {self._balance}")
-        else:
-            print("You cannnot access this account")
+    def show_balance(self, owner):
+     if owner.user_id == self.owner.user_id:
+        print(f"The account balance of {self.owner.name} is {self._balance}")
+     else:
+        print("You cannot access this account")
     
     def show_user(self):
         print(f"The owner of the account {self.acc_no} account is {self.owner.name}")
@@ -45,7 +45,7 @@ class Bankaccount(ABC):
         self.Silent = True
         target.Silent = True
         
-        if owner == self.owner:
+        if owner.user_id == self.owner.user_id:
             if self._balance >= amount:
                 self.withdraw(self.owner,amount)
                 target.deposit(target.owner,amount)
@@ -69,7 +69,7 @@ class Savings_account(Bankaccount):
         super().__init__(bankuser,balance)
     
     def withdraw(self,owner,amount):
-        if owner == self.owner:
+        if owner.user_id == self.owner.user_id:
             if self._balance>=amount:
                 self._balance = self._balance - amount
                 if self.Silent == False:
@@ -96,7 +96,7 @@ class Current_Account(Bankaccount):
         super().__init__(bankuser,balance)
     
     def withdraw(self,owner,amount):
-        if owner == self.owner:
+        if owner.user_id == self.owner.user_id:
             new_balance = self._balance - amount
             if new_balance >= -self.overdraft_limit:
                 self._balance = new_balance

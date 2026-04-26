@@ -9,9 +9,8 @@ class Bankuser:
 
         self.name = name
 
-        self.user_id = Bankuser.next_user_id
+        self.user_id = f"U{Bankuser.next_user_id}"
         Bankuser.next_user_id += 1
-
         self.accounts = []
     
     def show_details(self):
